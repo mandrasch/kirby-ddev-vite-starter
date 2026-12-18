@@ -1,18 +1,10 @@
-<a id="readme-top"></a>
-
-<div align="center">
-
-🚧 Work in progress 🚧
-
 # Kirby DDEV Vite starter
 
-My opinionated starter template for Kirby v6, DDEV, Vite and full site caching.
+> An opinionated starter template for Kirby 6, DDEV, Vite and full site caching. Made by a Kirby newbie.
 
-Based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit) and Inspired by [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten) and [Astrowind](https://github.com/arthelokyo/astrowind/).
+[![Kirby 6](https://img.shields.io/badge/Kirby-6-1e3a31)](https://getkirby.com) [![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777bb4)](https://www.php.net) [![DDEV](https://img.shields.io/badge/DDEV-ready-02a8e2)](https://ddev.com) [![Vite](https://img.shields.io/badge/Vite-8-646cff)](https://vite.dev) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8)](https://tailwindcss.com)
 
-[**Explore the docs »**](#quick-start) &middot; [Screenshots](#screenshots) &middot; [Roadmap](#roadmap) &middot; [Report Bug](https://github.com/mandrasch/kirby-ddev-vite-starter/issues)
-
-</div>
+Based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit) and inspired by [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten) and [Astrowind](https://github.com/arthelokyo/astrowind/).
 
 > **Looking for a battle-tested starting point?** This starter is a work in
 > progress. For production projects, refer to
@@ -22,135 +14,34 @@ Based on the official [getkirby/composerkit](https://github.com/getkirby/compose
 > [Composerkit](https://github.com/getkirby/composerkit) and
 > [Plainkit](https://github.com/getkirby/plainkit).
 
-<details>
-<summary>Table of Contents</summary>
+<a href="docs/screenshots/screenshot-frontend-dark.png">
+  <img src="docs/screenshots/screenshot-frontend-dark.png" alt="Frontend home page in the dark theme" width="640">
+</a>
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## What's inside
 
-- [Features](#features)
-- [Plugins](#plugins)
-  - [Forms (DreamForm)](#forms-dreamform)
-- [Screenshots](#screenshots)
-- [Roadmap](#roadmap)
-- [Quick start](#quick-start)
-  - [1. Install dependencies](#1-install-dependencies)
-  - [2. Create the required pages](#2-create-the-required-pages)
-  - [3. Claim your admin user](#3-claim-your-admin-user)
-  - [4. View your site](#4-view-your-site)
-- [Technical documentation](#technical-documentation)
-  - [Behind the quick start](#behind-the-quick-start)
-  - [Fresh install test](#fresh-install-test)
-  - [Content is not in Git](#content-is-not-in-git)
-  - [Reset the repo](#reset-the-repo)
-  - [Panel](#panel)
-  - [Navigation](#navigation)
-  - [Nested pages](#nested-pages)
-  - [Adding a channel](#adding-a-channel)
-  - [Frontend: Vite + Tailwind CSS within DDEV](#frontend-vite--tailwind-css-within-ddev)
-    - [Blocks and JavaScript](#blocks-and-javascript)
-    - [Hero and content blocks](#hero-and-content-blocks)
-    - [Optional Svelte](#optional-svelte)
-    - [Tooling](#tooling)
-    - [Production build](#production-build)
-  - [Caching](#caching)
-    - [How to simulate caching locally](#how-to-simulate-caching-locally)
-- [Deployment](#deployment)
-  - [Server layout](#server-layout)
-- [How was this created](#how-was-this-created)
-- [AI assistance](#ai-assistance)
-- [License](#license)
-  - [Try Kirby for free](#try-kirby-for-free)
-  - [Copyright](#copyright)
+- Dashboard-focused Panel
+- Tree-driven main navigation
+- Recursive subpages
+- One fully worked channel: Projects
+- Forms and submissions
+- Blocks with a tiny TypeScript runtime
+- Vite + Tailwind CSS in DDEV
+- Full-page cache in production
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+### Plugins
 
-</details>
-
-## Features
-
-- **Core Panel with a content dashboard** — the Panel uses Kirby's own views: a single **Dashboard** entry opens `/panel/site`, whose first tab lists the top-level pages plus the **Projects** pagelist; **Navigation**, **Settings** and **Metadata & SEO** follow. No custom Panel views, no renamed or extra menu entries. The earlier sidebar PoC is preserved as the git tag `sidebar-menu-poc`; it was dropped because extending the `@unstable` Panel view controllers required a full Panel regression test after every CMS update. See [Panel](#panel).
-- **Tree-driven main navigation plus editable top bar and bottom navigation** — the main menu is generated from the page tree: listed top-level pages appear in the header, their listed **Default** subpages in the dropdown; order comes from dragging in the Pages and Subpages lists. A `metaNavigation` structure fills the top utility bar, and `footerNavigation` fills the footer links. Parents with children are disclosure buttons; below `md` the header opens a full-screen keyboard-accessible **Menu** panel. The two utility menus are admin-only, because editors are read-only on the site model. See [Navigation](#navigation).
-- **Recursive subpages** — generic **Default** pages nest to any depth through the **Subpages** tab; each page lists its direct children on the frontend, and the header renders the listed top-level pages plus their direct subpages. Channel pages stay flat. See [Nested pages](#nested-pages).
-- **One fully worked channel: Projects** — draft / in-review / published lists in the Panel, dated entries with author, tags, optional cover and a blocks field, paginated entry cards on the index and a shared detail template. The README's [Adding a channel](#adding-a-channel) section shows how to copy the pattern for News, Events or any other collection.
-- **Forms and submissions in the Panel** — `tobimori/kirby-dreamform` builds contact and multi-step forms in a layout builder, covers spam protection and follow-up actions (email, webhook, newsletter) and stores submissions; own **Forms** menu entry via the plugin's `Menu::forms()` helper. Paid for production sites and currently on the plugin's Kirby 6 beta line, see [Forms (DreamForm)](#forms-dreamform).
-- **Blocks-based page content with a tiny TypeScript runtime** — Kirby blueprints and snippets plus a `data-block` registry that lazy-loads `src/blocks/*.ts`. Includes a hero, image/text sections, a channel-agnostic latest-entries block, a PhotoSwipe image gallery and a removable Svelte island example. No Alpine.js or htmx.
-- **Vite + Tailwind CSS in DDEV** — Vite 8 and Tailwind CSS 4, a dev server through DDEV's router and hashed production builds.
-- **Full-page cache in production** — `getkirby/staticache` writes complete pages to `data/runtime/cache/pages/`, and a small loader in `public/index.php` serves them before Kirby boots. Panel edits flush the cache; see [Caching](#caching).
-
-## Plugins
-
-| Plugin                                                                                            | What it adds                                                                                                                                                                                      | Notes                                                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`arnoson/kirby-vite`](https://plugins.getkirby.com/arnoson/kirby-vite) — Vite                    | `vite()` helper, dev server, manifest assets                                                                                                                                                      | Composer; see [Frontend](#frontend-vite--tailwind-css-within-ddev)                                                                                                                            |
-| [`tobimori/kirby-seo`](https://plugins.getkirby.com/tobimori/seo) — SEO                           | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `projects`, `project`                                                                                                                    | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from the site URL (`DDEV_PRIMARY_URL` in DDEV, `APP_URL` on servers); currently pinned to `^3.0@rc` |
-| [`tobimori/kirby-dreamform`](https://plugins.getkirby.com/tobimori/dreamform) — Forms             | Panel form builder: multi-step forms, guards (honeypot, CSRF, captcha, rate limit) and actions (email, webhook, CRM/newsletter), stored submissions, own **Forms** menu entry via `Menu::forms()` | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); **Kirby 6 needs the `^3.0@beta` line**; needs `DREAMFORM_SECRET`; see [Forms (DreamForm)](#forms-dreamform)        |
-| [`distantnative/retour-for-kirby`](https://plugins.getkirby.com/distantnative/retour) — Redirects | Retour area: redirect rules + 404 log                                                                                                                                                             | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                                                                                     |
-| [`sylvainjule/backups`](https://plugins.getkirby.com/sylvainjule/backups) — Backups               | Backups area: create, download, delete ZIPs                                                                                                                                                       | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                                                                                  |
-| [`bnomei/kirby-janitor`](https://plugins.getkirby.com/bnomei/janitor) — Janitor                   | Backup engine and `janitor` field type                                                                                                                                                            | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                                                                          |
-| [`getkirby/staticache`](https://plugins.getkirby.com/getkirby/staticache) — Static cache          | Production pages cache: writes full responses to `data/runtime/cache/pages/` and serves them before Kirby boots                                                                                   | Composer; loader in `public/index.php`; see [Caching](#caching)                                                                                                                               |
-
-### Forms (DreamForm)
-
-[`tobimori/kirby-dreamform`](https://plugins.getkirby.com/tobimori/dreamform) adds a form builder to the Panel. Forms are assembled from fields in a layout, can run over multiple steps, are protected by guards (honeypot, CSRF, rate limit, Turnstile/hCaptcha, Akismet) and trigger actions after submission (email, redirect, webhook, Mailchimp, Brevo, Loops, MailerLite, Discord, Plausible). Submissions are stored as pages and listed in the form's Panel view.
-
-**Kirby 6 is the beta line.** DreamForm 2.x runs on Kirby 5 only; for Kirby 6 the project requires `^3.0@beta` (`3.0.0-beta.1` at the time of writing, marked as not production-ready upstream). There is no stable Kirby 6 release yet, so treat the form builder as beta on this starter until 3.0 ships. Upstream keeps the 2.x branch alive for Kirby 5 sites.
-
-**License.** DreamForm is not free software. Local development and preview servers need no license; a public site needs a one-time license per domain, activated in the **Forms** view. License data is written to `data/storage/.tm-licenses` (ignored by Git, shared with the SEO license). See [the plugin pricing](https://plugins.andkindness.com/dreamform).
-
-**Secret.** DreamForm encrypts the values it embeds into a form. Set `DREAMFORM_SECRET` in `.env` (already in `.env.local.example` and `.env.production.example`; generate one per environment with `openssl rand -base64 32`). `site/config/config.php` only passes the option when the variable exists; without it the plugin falls back to Kirby's `content.salt`, which this project leaves unset, and HTMX/API submission modes abort with "Secret not set". Never commit the value — HTMX forms and API submissions rely on it.
-
-**The `forms` page creates itself.** On the first Panel visit the plugin creates an unlisted, locked `forms` page that holds all forms and submissions, and exposes it through the **Forms** menu entry declared with the plugin's `Menu::forms()` helper (`site/config/config.php`). It is content, not code: it is not in Git, it is recreated after a [reset](#reset-the-repo), and it is part of the content backups (Backups plugin). The plugin ships no frontend template for it, so `/forms` returns 404 and the page never surfaces on the site. The entry hides itself while the page or the permission is missing.
-
-**Roles.** A form defines where submitted data is sent (email actions, webhooks), so editors are locked out by default in `site/blueprints/users/editor.yml`. Set `tobimori.dreamform.accessForms` and `accessSubmissions` to `true` there if editors should manage forms and read submissions. The starter uses the plugin's documented `Menu::forms()` helper inside the `panel.menu` closure; it resolves the page, the active state and the permission, and the menu skips the entry for roles without access.
-
-**Embedding a form.** The plugin does not ship a block for this starter's registry, so add one per project where a form belongs:
-
-```yaml
-# site/blueprints/blocks/form.yml
-title: Form
-icon: survey
-
-fields:
-  form:
-    label: Form
-    extends: dreamform/fields/form
-```
-
-```php
-// site/snippets/blocks/form.php
-<?php snippet('dreamform/form', ['form' => $block->form()->toPage()]) ?>
-```
-
-Add `form` to the fieldsets of the blueprints that may contain a form, and to `src/lib/blocks.ts` if you want client-side behaviour (the server-rendered form needs none).
-
-**Static cache.** A rendered form contains a per-session CSRF token, so a page that shows a form must not be served from the static cache — otherwise submissions fail with the CSRF error. Extend the `ignore` rule in `site/config/config.php` for the templates that render a form:
-
-```php
-'ignore' => fn ($page) =>
-    $page->isErrorPage() === true
-    || in_array($page->intendedTemplate()->name(), ['contact'], true),
-```
-
-Keep that list in sync when a form moves to another template. Forms with the CSRF guard disabled can be cached, but that guard is on by default and should stay on.
-
-## Screenshots
-
-![Panel: Dashboard](screenshot-dashboard.png)
-
-![Panel: Projects channel](screenshot-projects.png)
-
-![Frontend: Home page (dark theme)](screenshot-frontend-dark.png)
-
-![Frontend: Home page (light theme)](screenshot-frontend-light.png)
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for the full list and the open design questions.
+- [Kirby Vite](https://github.com/arnoson/kirby-vite) by arnoson
+- [Kirby SEO](https://github.com/tobimori/kirby-seo) by tobimori ($)
+- [DreamForm](https://github.com/tobimori/kirby-dreamform) by tobimori ($)
+- [Retour for Kirby](https://github.com/distantnative/retour-for-kirby) by distantnative
+- [Backups](https://github.com/sylvainjule/kirby-backups) by sylvainjule
+- [Kirby Janitor](https://github.com/bnomei/kirby-janitor) by bnomei
+- [Staticache](https://github.com/getkirby/staticache) by getkirby
+- [Kirby CLI](https://github.com/getkirby/cli) by getkirby
+- [PHP Dotenv](https://github.com/vlucas/phpdotenv) by vlucas
 
 ## Quick start
-
-### 1. Install dependencies
 
 ```bash
 git clone git@github.com:mandrasch/kirby-ddev-vite-starter.git && \
@@ -159,42 +50,61 @@ cp .env.local.example .env && \
 ddev start && \
 ddev composer install && \
 ddev npm install && \
-ddev npm run build
-```
-
-The environment files and the checkout-derived project URL are explained in [Behind the quick start](#behind-the-quick-start).
-
-### 2. Create the required pages
-
-```bash
+ddev npm run build && \
 mkdir -p data/storage/content/0_home && [ -f data/storage/content/0_home/home.txt ] || printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt
 mkdir -p data/storage/content/1_projects && [ -f data/storage/content/1_projects/projects.txt ] || printf 'Title: Projects\n\n----\n\nUuid: projects\n' > data/storage/content/1_projects/projects.txt
 mkdir -p data/storage/content/error && [ -f data/storage/content/error/error.txt ] || printf 'Title: Page not found\n\n----\n\nUuid: error\n\n----\n\nText: The requested page could not be found.\n' > data/storage/content/error/error.txt
 ```
 
-The `[ -f … ] ||` guard keeps the commands idempotent: re-running them never overwrites an existing page. This is explained in [Behind the quick start](#behind-the-quick-start).
+The three required pages (Home, Projects, Error) are seeded because content is not in Git; the `[ -f … ] ||` guard keeps the commands idempotent. The site runs at `https://kirby-ddev-vite-starter.ddev.site` (derived from your checkout folder name).
 
-### 3. Claim your admin user
+Open `/panel` and create the first admin account:
 
-Open the panel to create your admin user:
+```bash
+ddev launch /panel
+```
 
-- `ddev launch /panel`
-
-### 4. View your site
-
-To view your site, run `Vite` ...
+For frontend development with HMR:
 
 ```bash
 ddev npm run dev
 ```
 
-... and open your site:
+The Vite dev server is exposed at `https://<folder-name>.ddev.site:5173`. The environment files, required pages and multi-checkout URL handling are explained in [Behind the quick start](#behind-the-quick-start).
 
-- `ddev launch`
+## Screenshots
 
-This will open https://kirby-ddev-vite-starter.ddev.site in your browser. Have fun!
+![Panel: Dashboard](docs/screenshots/screenshot-dashboard.png)
+
+![Panel: Projects channel](docs/screenshots/screenshot-projects.png)
+
+![Frontend: Home page (dark theme)](docs/screenshots/screenshot-frontend-dark.png)
+
+![Frontend: Home page (light theme)](docs/screenshots/screenshot-frontend-light.png)
+
+## Structure
+
+```text
+site/blueprints/   Page, block, file, user, and site blueprints
+site/templates/    Page templates
+site/snippets/     Shared markup and block renderers
+site/config/       Kirby config and generated vite config
+site/plugins/      Local and Composer-installed plugins
+src/               Vite entry, block registry, block modules, Svelte components
+data/storage/      Content, accounts, licenses
+data/runtime/      Cache, logs, sessions
+public/            Web root (loader, media, built assets in public/dist/)
+```
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for the full list and the open design questions.
 
 ## Technical documentation
+
+### Plugin notes
+
+SEO and DreamForm are paid for public servers (licenses live in the ignored `data/storage/.tm-licenses`); [`distantnative/retour-for-kirby`](https://plugins.getkirby.com/distantnative/retour) keeps `site/config/retour.yml` server-owned (ignored, excluded from deploys); Backups archives live in `data/storage/backups/` (excluded from deploys) with temp downloads in `public/assets/backups-temp/`.
 
 ### Behind the quick start
 
@@ -204,7 +114,7 @@ This will open https://kirby-ddev-vite-starter.ddev.site in your browser. Have f
 
 **No seeding needed for roles.** The `editor` role exists automatically — every file in `site/blueprints/users/*.yml` registers a role. Users themselves are created in the Panel: the first one becomes the admin, an editor can be added afterwards (Users area → Add).
 
-**Creation rights.** Both admins and editors can create generic **Default** pages from the Dashboard's pages list (`/panel/site`) and nest them through each page's **Subpages** tab. The required **Home**, **Projects** and **Error** pages are never created in the Panel: they are seeded with the commands in [Create the required pages](#2-create-the-required-pages), and recovery means re-running them (locally or via SSH on the server). The **Projects** channel page itself stays locked (creation admin-only as defense in depth, deletion locked for everyone).
+**Creation rights.** Both admins and editors can create generic **Default** pages from the Dashboard's pages list (`/panel/site`) and nest them through each page's **Subpages** tab. The required **Home**, **Projects** and **Error** pages are never created in the Panel: they are seeded with the commands in [Quick start](#quick-start), and recovery means re-running them (locally or via SSH on the server). The **Projects** channel page itself stays locked (creation admin-only as defense in depth, deletion locked for everyone).
 
 **Why do I need to create required pages on first install/deploy?**
 
@@ -295,7 +205,7 @@ ddev npm install
 ddev npm run build
 ```
 
-Then re-run the commands from [Create the required pages](#2-create-the-required-pages); Kirby asks you to create a new admin on the next Panel visit.
+Then re-run the seed commands from [Quick start](#quick-start); Kirby asks you to create a new admin on the next Panel visit.
 
 This reset is destructive and not recoverable — content is never versioned (see above), so pull the production content down first if you need it. On the server, never run `git clean -fdx`: `data/` holds persistent production content there (see [Deployment](#deployment)).
 
@@ -346,7 +256,7 @@ Generic **Default** pages nest to any depth. Create a page, open it, switch to *
 - The header navigation currently renders two levels (listed top-level pages plus direct subpages). Deeper pages remain reachable through the Subpages lists.
 - **Indexability:** create content pages below the listed public top-level pages and set them to **listed**. `tobimori/seo` marks unlisted pages `noindex` by default (`robots.followPageStatus`), so unlisted pages do not appear in the main menu or the sitemap.
 - Slugs are generated from the title and can be edited before saving. Set a URL you want manually when the generated slug is not the one you need.
-- These section pages are content, not required pages: create them in the Panel. The seed commands in [Create the required pages](#2-create-the-required-pages) only cover the required pages.
+- These section pages are content, not required pages: create them in the Panel. The seed commands in [Quick start](#quick-start) only cover the required pages.
 
 ### Adding a channel
 
@@ -357,7 +267,7 @@ The **Projects** channel is the worked example. Copy it when you need a second c
 3. **Shared pagelist** — copy `site/blueprints/fields/projects.yml` to `fields/<channel>.yml`, point `blueprints` and `create` at the item template, and keep the `sortBy` you want. The shared field stays context-free: no `parent` in this file.
 4. **Templates** — `site/templates/<channel>.php` calls `snippet('channel', ['empty' => 'No entries yet.'])`; `site/templates/<item>.php` calls `snippet('article')`. Both already handle the shared markup.
 5. **Dashboard list** — add a pagelist field in `site/blueprints/site.yml` that extends `fields/<channel>`, sets `parent: page("<channel>")` and a label with the published count (see `projects`).
-6. **Required page** — add the seed command for the channel page to the README and run it. Keep the folder numbered and listed, the error page unlisted.
+6. **Required page** — add the seed command for the channel page to [Quick start](#quick-start) and run it. Keep the folder numbered and listed, the error page unlisted.
 7. **Sorting** — the `sortBy` of the pagelist and the frontend sort in `site/snippets/channel.php` must match (`date desc` today).
 8. **Latest block** — no code change: the `latest-entries` block already accepts any channel page as its source.
 
@@ -365,15 +275,9 @@ Channel pages stay flat: do not add a `subpages` list to them. Entries are reach
 
 ### Frontend: Vite + Tailwind CSS within DDEV
 
-The frontend is built with Vite 8 and Tailwind CSS 4 using [arnoson/kirby-vite](https://github.com/arnoson/kirby-vite).
+The frontend is built with Vite 8 and Tailwind CSS 4 using [arnoson/kirby-vite](https://github.com/arnoson/kirby-vite). On a fresh checkout, run `ddev npm install` and `ddev npm run build` once before opening the site.
 
-On a fresh checkout, run `ddev npm install` and `ddev npm run build` once before opening the site.
-
-Vite runs inside the DDEV web container and is exposed through DDEV's router:
-
-```bash
-ddev npm run dev
-```
+Vite runs inside the DDEV web container and is exposed through DDEV's router (`ddev npm run dev`):
 
 - Kirby site: `https://<folder-name>.ddev.site`
 - Vite dev server: `https://<folder-name>.ddev.site:5173`
@@ -439,6 +343,50 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 <?= vite()->css('index.ts') ?>
 ```
 
+### Forms (DreamForm)
+
+[`tobimori/kirby-dreamform`](https://plugins.getkirby.com/tobimori/dreamform) adds a form builder to the Panel. Forms are assembled from fields in a layout, can run over multiple steps, are protected by guards (honeypot, CSRF, rate limit, Turnstile/hCaptcha, Akismet) and trigger actions after submission (email, redirect, webhook, Mailchimp, Brevo, Loops, MailerLite, Discord, Plausible). Submissions are stored as pages and listed in the form's Panel view.
+
+**Kirby 6 is the beta line.** DreamForm 2.x runs on Kirby 5 only; for Kirby 6 the project requires `^3.0@beta` (`3.0.0-beta.1` at the time of writing, marked as not production-ready upstream). There is no stable Kirby 6 release yet, so treat the form builder as beta on this starter until 3.0 ships. Upstream keeps the 2.x branch alive for Kirby 5 sites.
+
+**License.** DreamForm is not free software. Local development and preview servers need no license; a public site needs a one-time license per domain, activated in the **Forms** view. License data is written to `data/storage/.tm-licenses` (ignored by Git, shared with the SEO license). See [the plugin pricing](https://plugins.andkindness.com/dreamform).
+
+**Secret.** DreamForm encrypts the values it embeds into a form. Set `DREAMFORM_SECRET` in `.env` (already in `.env.local.example` and `.env.production.example`; generate one per environment with `openssl rand -base64 32`). `site/config/config.php` only passes the option when the variable exists; without it the plugin falls back to Kirby's `content.salt`, which this project leaves unset, and HTMX/API submission modes abort with "Secret not set". Never commit the value — HTMX forms and API submissions rely on it.
+
+**The `forms` page creates itself.** On the first Panel visit the plugin creates an unlisted, locked `forms` page that holds all forms and submissions, and exposes it through the **Forms** menu entry declared with the plugin's `Menu::forms()` helper (`site/config/config.php`). It is content, not code: it is not in Git, it is recreated after a [reset](#reset-the-repo), and it is part of the content backups (Backups plugin). The plugin ships no frontend template for it, so `/forms` returns 404 and the page never surfaces on the site. The entry hides itself while the page or the permission is missing.
+
+**Roles.** A form defines where submitted data is sent (email actions, webhooks), so editors are locked out by default in `site/blueprints/users/editor.yml`. Set `tobimori.dreamform.accessForms` and `accessSubmissions` to `true` there if editors should manage forms and read submissions. The starter uses the plugin's documented `Menu::forms()` helper inside the `panel.menu` closure; it resolves the page, the active state and the permission, and the menu skips the entry for roles without access.
+
+**Embedding a form.** The plugin does not ship a block for this starter's registry, so add one per project where a form belongs:
+
+```yaml
+# site/blueprints/blocks/form.yml
+title: Form
+icon: survey
+
+fields:
+  form:
+    label: Form
+    extends: dreamform/fields/form
+```
+
+```php
+// site/snippets/blocks/form.php
+<?php snippet('dreamform/form', ['form' => $block->form()->toPage()]) ?>
+```
+
+Add `form` to the fieldsets of the blueprints that may contain a form, and to `src/lib/blocks.ts` if you want client-side behaviour (the server-rendered form needs none).
+
+**Static cache.** A rendered form contains a per-session CSRF token, so a page that shows a form must not be served from the static cache — otherwise submissions fail with the CSRF error. Extend the `ignore` rule in `site/config/config.php` for the templates that render a form:
+
+```php
+'ignore' => fn ($page) =>
+    $page->isErrorPage() === true
+    || in_array($page->intendedTemplate()->name(), ['contact'], true),
+```
+
+Keep that list in sync when a form moves to another template. Forms with the CSRF guard disabled can be cached, but that guard is on by default and should stay on.
+
 ### Caching
 
 Production uses [getkirby/staticache](https://github.com/getkirby/staticache) as the pages cache. Kirby renders each page once, Staticache writes the full response to a file, and the loader at the top of `public/index.php` serves that file before Kirby boots. Panel changes flush the cache automatically.
@@ -480,7 +428,7 @@ The cache is switched by a single environment variable (`site/config/config.php`
    ```
    The loader does not know about `KIRBY_ENVIRONMENT`; without this cleanup, leftover static files would still be served in local development.
 
-## Deployment
+### Deployment
 
 The starter does not deploy itself. `.github/workflows/deploy.yml` is a working example that installs Composer and npm dependencies, builds the assets and deploys via rsync. Add the `RSYNC_*` secrets, then run it manually (Actions → Deploy → Run workflow). Add a `push` trigger only when a repository owns a real deployment.
 
@@ -494,7 +442,7 @@ cp .env.production.example .env
 
 Then set `APP_URL` in that file to your domain (`KIRBY_DEBUG=false` and `KIRBY_ENVIRONMENT=production` ship in the template). `IS_DDEV_PROJECT` is never set outside a DDEV container, so the server reliably takes the `APP_URL` branch in `site/config/config.php`.
 
-The required pages are content, so they are not part of the deploy either: run the [Create the required pages](#2-create-the-required-pages) commands over SSH in the project root (the commands are identical locally and on the server) before the first Panel visit — without them the Dashboard's Projects pagelist has no target.
+The required pages are content, so they are not part of the deploy either: run the [Quick start](#quick-start) seed commands over SSH in the project root (the commands are identical locally and on the server) before the first Panel visit — without them the Dashboard's Projects pagelist has no target.
 
 ### Server layout
 
@@ -517,6 +465,8 @@ Kirby refuses to install the Panel on a remote server by default. Add the option
 
 ## How was this created
 
+The site was installed via [getkirby/composerkit](https://github.com/getkirby/composerkit):
+
 ```bash
 mkdir kirby-ddev-vite-starter
 cd kirby-ddev-vite-starter/
@@ -531,11 +481,11 @@ ddev composer require tobimori/kirby-seo:^3.0@rc distantnative/retour-for-kirby 
 ...
 ```
 
-Then the Projects blueprints, the blocks and the Vite/Tailwind setup were added.
+Then the Projects blueprints, the blocks and the Vite/Tailwind setup were added. My first general reference was [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
 
 ## AI assistance
 
-This project was created via OpenCode Go / Desktop with DeepSeek v4 Flash and GLM-5.3.
+This project was created via OpenCode Go / Desktop with DeepSeek v4.1 Flash 1017, and in rare cases GLM-5.3/5.4.
 
 ## License
 
