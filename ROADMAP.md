@@ -13,7 +13,7 @@ downstream project.
   `3.0.0-beta.1`, and that release's own note says: "Do not use it on
   production sites." The SEO tab runs on `3.0.0-rc.1`, the first release
   candidate. Both sit on Kirby 6, which shipped on 24 Nov 2026 (the starter is
-  on 6.0.2). Nearly every client site needs a contact form and SEO on launch
+  on 6.0.3). Nearly every client site needs a contact form and SEO on launch
   day, so we could not launch a client on it as shipped. This clears when
   stable versions of both plugins ship.
 
