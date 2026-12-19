@@ -42,6 +42,8 @@ Based on the official [getkirby/composerkit](https://github.com/getkirby/compose
 - [Kirby CLI](https://github.com/getkirby/cli) by getkirby
 - [PHP Dotenv](https://github.com/vlucas/phpdotenv) by vlucas
 
+> **Free alternatives:** for DreamForm, [Uniform](https://github.com/mzur/kirby-uniform) amongst others; for Kirby SEO, [bnomei/kirby-seo](https://github.com/bnomei/kirby-seo) (v6 compatible) or [fabianmichael/kirby-meta](https://github.com/fabianmichael/kirby-meta) (v6 WIP) amongst others.
+
 ## Quick start
 
 ```bash
@@ -105,7 +107,7 @@ See [ROADMAP.md](ROADMAP.md) for the full list and the open design questions.
 
 ### Plugin notes
 
-SEO and DreamForm are paid for public servers (licenses live in the ignored `data/storage/.tm-licenses`); [`distantnative/retour-for-kirby`](https://plugins.getkirby.com/distantnative/retour) keeps `site/config/retour.yml` server-owned (ignored, excluded from deploys); Backups archives live in `data/storage/backups/` (excluded from deploys) with temp downloads in `public/assets/backups-temp/`.
+SEO and DreamForm are paid for public servers (licenses live in the ignored `data/storage/.tm-licenses`); free alternatives exist — [Uniform](https://github.com/mzur/kirby-uniform) (amongst others) for DreamForm, and [bnomei/kirby-seo](https://github.com/bnomei/kirby-seo) (v6 compatible) or [fabianmichael/kirby-meta](https://github.com/fabianmichael/kirby-meta) (v6 WIP) amongst others for Kirby SEO; [`distantnative/retour-for-kirby`](https://plugins.getkirby.com/distantnative/retour) keeps `site/config/retour.yml` server-owned (ignored, excluded from deploys); Backups archives live in `data/storage/backups/` (excluded from deploys) with temp downloads in `public/assets/backups-temp/`.
 
 ### Behind the quick start
 
@@ -350,7 +352,7 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 
 **Kirby 6 is the beta line.** DreamForm 2.x runs on Kirby 5 only; for Kirby 6 the project requires `^3.0@beta` (`3.0.0-beta.1` at the time of writing, marked as not production-ready upstream). There is no stable Kirby 6 release yet, so treat the form builder as beta on this starter until 3.0 ships. Upstream keeps the 2.x branch alive for Kirby 5 sites.
 
-**License.** DreamForm is not free software. Local development and preview servers need no license; a public site needs a one-time license per domain, activated in the **Forms** view. License data is written to `data/storage/.tm-licenses` (ignored by Git, shared with the SEO license). See [the plugin pricing](https://plugins.andkindness.com/dreamform).
+**License.** DreamForm is not free software. Local development and preview servers need no license; a public site needs a one-time license per domain, activated in the **Forms** view. License data is written to `data/storage/.tm-licenses` (ignored by Git, shared with the SEO license). See [the plugin pricing](https://plugins.andkindness.com/dreamform). A free alternative is [Uniform](https://github.com/mzur/kirby-uniform) amongst others (paired with a CAPTCHA guard such as Cloudflare Turnstile, honeypot and CSRF protection).
 
 **Secret.** DreamForm encrypts the values it embeds into a form. Set `DREAMFORM_SECRET` in `.env` (already in `.env.local.example` and `.env.production.example`; generate one per environment with `openssl rand -base64 32`). `site/config/config.php` only passes the option when the variable exists; without it the plugin falls back to Kirby's `content.salt`, which this project leaves unset, and HTMX/API submission modes abort with "Secret not set". Never commit the value — HTMX forms and API submissions rely on it.
 
