@@ -14,20 +14,21 @@ Based on the official [getkirby/composerkit](https://github.com/getkirby/compose
 > [Composerkit](https://github.com/getkirby/composerkit) and
 > [Plainkit](https://github.com/getkirby/plainkit).
 
+**Additional resources:** [From Craft CMS to Kirby: philosophical differences (Part 1)](https://matthias-andrasch.eu/blog/2026/from-craft-co-to-kirby-philosophical-differences-part-1/) and [kirby-lorem-ipsum-university](https://github.com/mandrasch/kirby-lorem-ipsum-university).
+
 <a href="docs/screenshots/screenshot-frontend-dark.png">
   <img src="docs/screenshots/screenshot-frontend-dark.png" alt="Frontend home page in the dark theme" width="640">
 </a>
 
 ## What's inside
 
-- Dashboard-focused Panel
-- Tree-driven main navigation
-- Recursive subpages
-- One fully worked channel: Projects
-- Forms and submissions
-- Blocks with a tiny TypeScript runtime
-- Vite + Tailwind CSS in DDEV
-- Full-page cache in production
+- Interactive block approach for content pages
+- Accessible navigation with submenus
+- Forms and submissions, captcha support (WIP)
+- SEO management in the panel
+- Optional Svelte support
+- Vite + Tailwind CSS with HMR in DDEV
+- Full static caching, serve .html files with nginx/apache rewrite
 
 ### Plugins
 
